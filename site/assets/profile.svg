@@ -1,0 +1,144 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>DJ Taekido</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#3a1466"/>
+      <stop offset=".6" stop-color="#170830"/>
+      <stop offset="1" stop-color="#07030f"/>
+    </radialGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff2bd6"/>
+      <stop offset=".5" stop-color="#9b5cff"/>
+      <stop offset="1" stop-color="#22e6ff"/>
+    </linearGradient>
+    <linearGradient id="cupL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5ce1"/>
+      <stop offset="1" stop-color="#b21cff"/>
+    </linearGradient>
+    <linearGradient id="cupR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5cf0ff"/>
+      <stop offset="1" stop-color="#7a5cff"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff2b4e"/>
+      <stop offset="1" stop-color="#ff5a2b"/>
+    </linearGradient>
+    <linearGradient id="dobok" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d6cfe8"/>
+      <stop offset=".25" stop-color="#ffffff"/>
+      <stop offset=".75" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d6cfe8"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7cfae"/>
+      <stop offset="1" stop-color="#eab48d"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="disc"><circle cx="256" cy="256" r="234"/></clipPath>
+  </defs>
+
+  <!-- Vinyl record -->
+  <circle cx="256" cy="256" r="256" fill="#07030f"/>
+  <circle cx="256" cy="256" r="234" fill="url(#bg)"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="1.5">
+    <circle cx="256" cy="256" r="220"/><circle cx="256" cy="256" r="204"/>
+    <circle cx="256" cy="256" r="188"/><circle cx="256" cy="256" r="172"/>
+    <circle cx="256" cy="256" r="156"/><circle cx="256" cy="256" r="140"/>
+  </g>
+  <!-- vinyl shine -->
+  <path d="M256 22 A234 234 0 0 1 452 128 L256 256 Z" fill="#fff" fill-opacity=".04"/>
+  <path d="M256 490 A234 234 0 0 1 60 384 L256 256 Z" fill="#fff" fill-opacity=".03"/>
+
+  <!-- Equalizer bars behind the kid -->
+  <g fill="url(#neon)" opacity=".55">
+    <rect x="58"  y="300" width="14" height="60"  rx="7"/>
+    <rect x="80"  y="262" width="14" height="98"  rx="7"/>
+    <rect x="102" y="285" width="14" height="75"  rx="7"/>
+    <rect x="396" y="275" width="14" height="85"  rx="7"/>
+    <rect x="418" y="250" width="14" height="110" rx="7"/>
+    <rect x="440" y="295" width="14" height="65"  rx="7"/>
+  </g>
+
+  <g clip-path="url(#disc)">
+    <!-- Dobok (taekwondo uniform) -->
+    <path d="M96 540 C98 410 165 338 256 332 C347 338 414 410 416 540 Z" fill="url(#dobok)"/>
+    <!-- neck / V of the collar -->
+    <path d="M222 326 L290 326 L256 402 Z" fill="#e3a982"/>
+    <rect x="234" y="284" width="44" height="50" rx="14" fill="#e3a982"/>
+    <!-- black collar trim, crossed over -->
+    <path d="M292 322 L254 398" stroke="#141018" stroke-width="17" stroke-linecap="round" fill="none"/>
+    <path d="M218 322 L262 410 L306 446" stroke="#141018" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- sleeves crease -->
+    <path d="M150 420 C160 450 162 480 160 520" stroke="#cfc7e3" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M362 420 C352 450 350 480 352 520" stroke="#cfc7e3" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+    <!-- Black belt -->
+    <path d="M120 446 C200 436 312 436 392 446 L392 476 C312 466 200 466 120 476 Z" fill="#141018"/>
+    <!-- belt tails with neon rank stripes -->
+    <path d="M244 468 L214 530 L240 536 L262 474 Z" fill="#141018"/>
+    <path d="M268 468 L300 528 L324 516 L284 462 Z" fill="#141018"/>
+    <path d="M222 512 L245 518 M228 498 L250 504" stroke="url(#neon)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M296 506 L316 496 M289 493 L309 483" stroke="url(#neon)" stroke-width="5" stroke-linecap="round"/>
+    <!-- knot -->
+    <rect x="236" y="438" width="42" height="40" rx="9" fill="#1f1a26" stroke="#000" stroke-width="3"/>
+    <path d="M244 446 L270 470" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+  </g>
+
+  <!-- Headband tails flying in the wind (behind the headphones) -->
+  <path d="M340 172 C380 150 412 132 462 136 L452 160 C412 158 384 176 346 196 Z" fill="url(#band)"/>
+  <path d="M344 190 C388 192 420 206 466 196 L460 222 C418 230 386 218 348 206 Z" fill="#d41f3f"/>
+
+  <!-- Head -->
+  <circle cx="256" cy="200" r="102" fill="url(#skin)"/>
+
+  <!-- Hair (spiky) -->
+  <path d="M154 198 C146 120 196 84 256 86 C318 84 368 120 358 198 Z" fill="#1c1030"/>
+  <path d="M196 116 L196 64 L230 98 Z M226 96 L244 44 L264 90 Z M256 90 L292 48 L292 98 Z M286 100 L330 72 L316 120 Z" fill="#1c1030"/>
+  <path d="M196 194 L208 218 L222 194 Z M290 194 L304 218 L316 194 Z" fill="#1c1030"/>
+
+  <!-- Taekwondo headband -->
+  <path d="M155 170 Q256 128 357 170 L356 198 Q256 158 157 198 Z" fill="url(#band)"/>
+  <path d="M160 178 Q256 140 352 178" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>
+  <!-- little emblem on the headband -->
+  <circle cx="256" cy="163" r="11" fill="#fff"/>
+  <path d="M256 152 A11 11 0 0 1 256 174 A5.5 5.5 0 0 1 256 163 A5.5 5.5 0 0 0 256 152 Z" fill="#ff2b4e"/>
+  <path d="M256 152 A11 11 0 0 0 256 174 A5.5 5.5 0 0 0 256 163 A5.5 5.5 0 0 1 256 152 Z" fill="#2b6bff"/>
+
+  <!-- Face: eyes closed, vibing to the beat -->
+  <path d="M206 228 Q222 210 238 228" stroke="#1c1030" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M274 228 Q290 210 306 228" stroke="#1c1030" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <circle cx="200" cy="256" r="13" fill="#ff6fa8" fill-opacity=".45"/>
+  <circle cx="312" cy="256" r="13" fill="#ff6fa8" fill-opacity=".45"/>
+  <path d="M228 254 Q256 296 284 254 Z" fill="#3a0f22"/>
+  <path d="M240 270 Q256 284 272 270 Q256 262 240 270 Z" fill="#ff6f8f"/>
+  <path d="M230 255 L282 255" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Headphones -->
+  <path d="M146 222 C130 60 382 60 366 222" stroke="#1d1a29" stroke-width="24" fill="none" stroke-linecap="round"/>
+  <path d="M152 206 C142 78 370 78 360 206" stroke="url(#neon)" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+  <g filter="url(#glow)">
+    <rect x="118" y="180" width="60" height="100" rx="26" fill="#1d1a29"/>
+    <rect x="128" y="192" width="40" height="76" rx="18" fill="url(#cupL)"/>
+    <rect x="334" y="180" width="60" height="100" rx="26" fill="#1d1a29"/>
+    <rect x="344" y="192" width="40" height="76" rx="18" fill="url(#cupR)"/>
+  </g>
+  <rect x="138" y="204" width="8" height="30" rx="4" fill="#fff" fill-opacity=".5"/>
+  <rect x="354" y="204" width="8" height="30" rx="4" fill="#fff" fill-opacity=".5"/>
+
+  <!-- Sparkles -->
+  <g fill="#c6ff3d">
+    <path d="M96 150 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z"/>
+  </g>
+  <g fill="#22e6ff">
+    <path d="M420 92 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z"/>
+  </g>
+  <g fill="#ff2bd6">
+    <path d="M440 400 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z"/>
+  </g>
+
+  <!-- Neon rim -->
+  <circle cx="256" cy="256" r="240" fill="none" stroke="url(#neon)" stroke-width="10" filter="url(#glow)"/>
+</svg>

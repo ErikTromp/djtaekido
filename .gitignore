@@ -1,0 +1,15 @@
+# This repo is public. Everything is ignored by default;
+# only the website and its deploy workflow are tracked.
+/*
+!/.gitignore
+!/site/
+!/.github/
+/.github/*
+!/.github/workflows/
+
+# never publish OS / editor junk from inside site/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.flp
+*.zip
