@@ -5,14 +5,14 @@
  * ─────────────────────────────────────────────────────────────
  */
 window.TAEKIDO = {
-  // The music. Put the MP3s in site/assets/showcase/ and list them here,
-  // newest first. Only "title" and "file" are required.
-  //   cover: optional square image, e.g. "assets/showcase/tropical.jpg"
+  // The music. Put the MP3s in site/assets/showcase/ and list them here
+  // in the order they should appear. Only "title" and "file" are required.
+  //   cover: optional square image (SVG, JPG or PNG), e.g. "assets/covers/tropical-edm.svg"
   //   genre: optional label shown under the title
   tracks: [
-    { title: "Xmas Upbeat (WIP)",         file: "assets/showcase/Xmas_upbeat_WIP.mp3", genre: "Work in progress" },
-    { title: "Sky Full of Stars (Remix)", file: "assets/showcase/Sky_full_of_stars_remix.mp3" },
-    { title: "Tropical EDM",              file: "assets/showcase/Tropical_EDM.mp3" },
+    { title: "Tropical EDM",              file: "assets/showcase/Tropical_EDM.mp3",            cover: "assets/covers/tropical-edm.svg" },
+    { title: "Sky Full of Stars (Remix)", file: "assets/showcase/Sky_full_of_stars_remix.mp3", cover: "assets/covers/sky-full-of-stars.svg" },
+    { title: "Xmas Upbeat (WIP)",         file: "assets/showcase/Xmas_upbeat_WIP.mp3",         cover: "assets/covers/xmas-upbeat.svg", genre: "Work in progress" },
   ],
 
   // Which track plays first (its title or file name). After it, the list
