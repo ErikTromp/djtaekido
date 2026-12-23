@@ -689,9 +689,15 @@
     $("#setup-note").hidden = false;
     el.status.textContent = "No tracks yet";
   } else {
+    const want = String(CFG.startTrack || "").trim().toLowerCase();
+    const startIdx = want
+      ? state.tracks.findIndex((t) => (t.title || "").toLowerCase() === want || t.file.toLowerCase().endsWith(want))
+      : -1;
+    state.current = startIdx; // lets shuffle keep the start track first
     buildOrder();
+    state.current = -1;
     renderTracks();
-    setCurrent(state.order[0]);
+    setCurrent(startIdx >= 0 ? startIdx : state.order[0]);
     el.status.textContent = "Ready when you are";
     loadDurations();
     renderStats();
@@ -707,7 +713,7 @@
     revealAll();
     if (CFG.autoplay !== false && state.tracks.length) {
       // No intro: try to start right away (most browsers block this), else on the first tap
-      playIndex(state.order[0], false);
+      playIndex(state.current, false);
       const firstTap = (e) => {
         if (e.target.closest("a, button, input, .track, #wave")) return;
         document.removeEventListener("pointerdown", firstTap);

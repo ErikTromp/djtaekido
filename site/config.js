@@ -15,6 +15,10 @@ window.TAEKIDO = {
     { title: "Tropical EDM",              file: "assets/showcase/Tropical_EDM.mp3" },
   ],
 
+  // Which track plays first (its title or file name). After it, the list
+  // continues in order. Leave empty ("") to start with the top track.
+  startTrack: "Tropical EDM",
+
   // Start playing as soon as the visitor taps "Drop the beat",
   // then keep going to the next track automatically.
   autoplay: true,
