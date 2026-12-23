@@ -10,6 +10,7 @@ window.TAEKIDO = {
   //   cover: optional square image, e.g. "assets/showcase/tropical.jpg"
   //   genre: optional label shown under the title
   tracks: [
+    { title: "Xmas Upbeat (WIP)",         file: "assets/showcase/Xmas_upbeat_WIP.mp3", genre: "Work in progress" },
     { title: "Sky Full of Stars (Remix)", file: "assets/showcase/Sky_full_of_stars_remix.mp3" },
     { title: "Tropical EDM",              file: "assets/showcase/Tropical_EDM.mp3" },
   ],

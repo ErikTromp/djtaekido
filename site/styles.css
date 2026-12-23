@@ -313,6 +313,21 @@ body.is-playing .track.is-current .track__eq { display: flex; }
 .about__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: center; }
 .about__text p { color: var(--muted); font-size: 1.12rem; }
 .about__text strong { color: var(--text); }
+.about__text .about__intro { font-size: 1.3rem; color: var(--text); line-height: 1.45; }
+.name-card {
+  margin-top: 28px; padding: 22px 24px; border-radius: var(--radius);
+  background: var(--panel); border: 1px solid var(--panel-line); position: relative; overflow: hidden;
+}
+.name-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grad); }
+.about__text .name-card__kicker { margin: 0 0 6px; font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--cyan); }
+.name-card__word { font-family: var(--display); font-weight: 900; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: .02em; margin-bottom: 10px; }
+.name-card__word .n-plus { color: var(--muted); font-size: .55em; margin: 0 .35em; vertical-align: middle; }
+.n-taek { color: var(--pink); }
+.n-ido { color: var(--cyan); }
+.about__text .name-card__parts p { margin: 4px 0; font-size: 1rem; }
+.name-card__parts strong.n-taek { color: var(--pink); }
+.name-card__parts strong.n-ido { color: var(--cyan); }
+
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .stat { padding: 28px 24px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--panel-line); position: relative; overflow: hidden; }
 .stat::after { content: ""; position: absolute; width: 120px; height: 120px; right: -40px; top: -40px; border-radius: 50%; background: var(--grad); filter: blur(40px); opacity: .35; }

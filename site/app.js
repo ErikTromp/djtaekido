@@ -85,8 +85,20 @@
     if (actx.state === "suspended") actx.resume();
     return actx;
   }
+  // Routing the <audio> element through Web Audio (for the live visualizer) can
+  // silence it completely, so only do it where it's known to be safe:
+  //  - not from file:// (browsers treat local files as cross-origin → silence)
+  //  - not on iPhone/iPad unless we can mark the audio as "playback", otherwise
+  //    the ringer/silent switch mutes it
+  // Everywhere else the plain <audio> element plays and the visuals follow a tempo.
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (navigator.audioSession) { try { navigator.audioSession.type = "playback"; } catch (e) {} }
+  const canAnalyse = /^https?:$/.test(location.protocol) && (!isIOS || !!navigator.audioSession);
+
   // Must run inside a tap/click, otherwise the audio context starts muted.
   function hookAnalyser() {
+    if (!canAnalyse) return;
     if (analyser) { getCtx(); return; }
     try {
       const c = getCtx();
@@ -147,7 +159,11 @@
     const p = neighbour(-1); if (p >= 0) playIndex(p);
   }
 
-  audio.addEventListener("play", () => setPlaying(true));
+  audio.addEventListener("play", () => {
+    // once routed through Web Audio, a suspended context means silence
+    if (analyser && actx.state !== "running") actx.resume();
+    setPlaying(true);
+  });
   audio.addEventListener("pause", () => setPlaying(false));
   audio.addEventListener("loadedmetadata", () => {
     el.dur.textContent = fmtTime(audio.duration);
