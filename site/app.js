@@ -225,7 +225,7 @@
     const pct = Math.max(0, Math.min(1, rel || 0)) * 100;
     el.wave.style.setProperty("--p", pct + "%");
     el.wave.setAttribute("aria-valuenow", Math.round(pct));
-    el.miniProgress.style.width = pct + "%";
+    el.miniProgress.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
   }
   function tickProgress() {
     if (state.current < 0 || !isFinite(audio.duration)) return;
@@ -405,7 +405,11 @@
     body.classList.remove("gated");
     setTimeout(() => gate.remove(), 900);
     revealAll();
-    if (play) start();
+    // Opened from a shared Beat Lab link? Then "Drop the beat" plays that beat.
+    if (play && lab() && lab().hasShared) {
+      lab().start();
+      $("#studio").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    } else if (play) start();
     updateMiniVisibility();
   }
 
@@ -475,7 +479,8 @@
     c: ["255,43,214", "34,230,255", "198,255,61", "255,255,255"][Math.floor(Math.random() * 4)],
   }));
 
-  let energy = 0, last = performance.now(), labPulse = 0, kickEnv = 0, bassAvg = 0;
+  let energy = 0, last = performance.now(), labPulse = 0, kickEnv = 0, bassAvg = 0, lastBeat = -1;
+  const beatNodes = [$(".hero"), $("#player")];
 
   // Spread the EQ bars over the spectrum on a log scale (more bars for bass/mids)
   const binFor = (k) => {
@@ -486,6 +491,7 @@
   function frame(now) {
     const dt = Math.min(50, now - last); last = now;
     const live = analyser && state.playing;
+    const labOn = labOnNow();
     energy += ((state.playing || labOn ? 1 : 0) - energy) * Math.min(1, dt / 400);
 
     let beat;
@@ -499,13 +505,16 @@
       beat = Math.max(kickEnv, bass * 0.35);
     } else {
       // No live audio data (paused / Beat Lab): follow a steady tempo instead
-      const bpm = labOn ? labBpm : 124;
+      const bpm = labOn ? lab().bpm() : 124;
       const phase = ((now / 1000) * bpm / 60) % 1;
       beat = Math.max(Math.exp(-phase * 6) * energy * (labOn ? 0.4 : 1), labPulse);
       kickEnv *= 0.9;
     }
     labPulse *= 0.9;
-    root.style.setProperty("--beat", beat.toFixed(3));
+    // Only touch the two blocks that use --beat (setting it on <html> made the
+    // browser restyle the whole page every frame, which stutters on phones)
+    const b = Math.round(beat * 50) / 50;
+    if (b !== lastBeat) { lastBeat = b; for (const n of beatNodes) n.style.setProperty("--beat", b); }
 
     // Background
     ctx.clearRect(0, 0, W, H);
@@ -542,7 +551,7 @@
         level = 0.06 + energy * (beat * (1 - f) * 0.9 + wobble * 0.8 + Math.random() * 0.25 * energy);
       }
       eqLevels[k] += (level - eqLevels[k]) * 0.35;
-      eqBars[k].style.height = Math.min(100, eqLevels[k] * 100) + "%";
+      eqBars[k].style.transform = `scaleY(${Math.min(1, eqLevels[k]).toFixed(3)})`;
     }
 
     if (state.playing) tickProgress();
@@ -550,137 +559,16 @@
   }
 
   /* ═══════════════════════════════════════════
-     BEAT LAB — a tiny step sequencer (Web Audio)
+     BRIDGE to beatlab.js (shared audio context, visuals, music pause)
      ═══════════════════════════════════════════ */
-  const STEPS = 16;
-  const ROWS = [
-    { name: "Kick",   c: "#ff2bd6", pattern: [0, 4, 8, 12] },
-    { name: "Clap",   c: "#9b5cff", pattern: [4, 12] },
-    { name: "Snare",  c: "#22e6ff", pattern: [15] },
-    { name: "Hi-hat", c: "#c6ff3d", pattern: [2, 6, 10, 14] },
-    { name: "808",    c: "#ff8a1f", pattern: [0, 3, 7, 10] },
-  ];
-  const grid = ROWS.map((r) => Array.from({ length: STEPS }, (_, s) => r.pattern.includes(s)));
-  const labGrid = $("#lab-grid");
-  labGrid.innerHTML = ROWS.map((r, ri) => `
-    <div class="lab__row" style="--c:${r.c}">
-      <span class="lab__name">${r.name}</span>
-      ${Array.from({ length: STEPS }, (_, s) =>
-        `<button type="button" class="pad${grid[ri][s] ? " on" : ""}" data-r="${ri}" data-s="${s}" aria-pressed="${grid[ri][s]}" aria-label="${r.name} step ${s + 1}"></button>`
-      ).join("")}
-    </div>`).join("");
-  const pads = ROWS.map((_, ri) => $$(`.pad[data-r="${ri}"]`, labGrid));
-
-  function syncPads() {
-    pads.forEach((row, ri) => row.forEach((p, s) => {
-      p.classList.toggle("on", grid[ri][s]);
-      p.setAttribute("aria-pressed", String(grid[ri][s]));
-    }));
-  }
-  labGrid.addEventListener("click", (e) => {
-    const p = e.target.closest(".pad");
-    if (!p) return;
-    const r = +p.dataset.r, s = +p.dataset.s;
-    grid[r][s] = !grid[r][s];
-    syncPads();
-    if (grid[r][s]) { labInit(); voice(r, actx.currentTime); }
-  });
-
-  let labOut = null, noiseBuf = null;
-  let labOn = false, labBpm = 124, step = 0, nextTime = 0, timer = 0;
-  const queue = [];
-
-  function labInit() {
-    const c = getCtx();
-    if (labOut) return;
-    labOut = c.createDynamicsCompressor();
-    labOut.threshold.value = -10; labOut.ratio.value = 4;
-    const g = c.createGain(); g.gain.value = 0.8;
-    labOut.connect(g).connect(c.destination);
-    noiseBuf = c.createBuffer(1, c.sampleRate, c.sampleRate);
-    const d = noiseBuf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  }
-  function env(g, t, peak, decay) {
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(peak, t + 0.002);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
-  }
-  function noise(t, type, f0, peak, decay, q = 1) {
-    const src = actx.createBufferSource(); src.buffer = noiseBuf;
-    const f = actx.createBiquadFilter(); f.type = type; f.frequency.value = f0; f.Q.value = q;
-    const g = actx.createGain(); env(g, t, peak, decay);
-    src.connect(f).connect(g).connect(labOut);
-    src.start(t); src.stop(t + decay + 0.05);
-  }
-  function tone(t, type, f0, f1, glide, peak, decay) {
-    const o = actx.createOscillator(); o.type = type;
-    o.frequency.setValueAtTime(f0, t);
-    o.frequency.exponentialRampToValueAtTime(f1, t + glide);
-    const g = actx.createGain(); env(g, t, peak, decay);
-    o.connect(g).connect(labOut);
-    o.start(t); o.stop(t + decay + 0.05);
-  }
-  function voice(r, t) {
-    switch (r) {
-      case 0: tone(t, "sine", 160, 42, 0.12, 1, 0.45); break;                                            // kick
-      case 1: [0, 0.011, 0.023].forEach((o) => noise(t + o, "bandpass", 1400, 0.7, 0.13, 0.8)); break;    // clap
-      case 2: noise(t, "highpass", 1200, 0.6, 0.18); tone(t, "triangle", 220, 160, 0.05, 0.4, 0.1); break; // snare
-      case 3: noise(t, "highpass", 7500, 0.28, 0.05); break;                                             // hi-hat
-      case 4: tone(t, "sine", 75, 52, 0.08, 0.85, 0.55); tone(t, "triangle", 104, 104, 0.01, 0.12, 0.3); break; // 808
-    }
-  }
-  function scheduler() {
-    const spb = 60 / labBpm / 4; // 16th notes
-    while (nextTime < actx.currentTime + 0.12) {
-      grid.forEach((row, r) => { if (row[step]) voice(r, nextTime); });
-      queue.push({ step, time: nextTime });
-      nextTime += spb;
-      step = (step + 1) % STEPS;
-    }
-  }
-  let lastDrawn = -1;
-  function drawPlayhead() {
-    if (!labOn) return;
-    while (queue.length && queue[0].time <= actx.currentTime) {
-      const { step: s } = queue.shift();
-      if (lastDrawn >= 0) pads.forEach((row) => row[lastDrawn].classList.remove("now"));
-      pads.forEach((row) => row[s].classList.add("now"));
-      if (grid[0][s]) labPulse = 1;
-      lastDrawn = s;
-    }
-    requestAnimationFrame(drawPlayhead);
-  }
-  function startLab() {
-    labInit();
-    if (!audio.paused) audio.pause();
-    labOn = true; step = 0; queue.length = 0;
-    nextTime = actx.currentTime + 0.06;
-    timer = setInterval(scheduler, 25);
-    scheduler();
-    $("#lab").classList.add("is-on");
-    $("#lab-play span").textContent = "Stop beat";
-    requestAnimationFrame(drawPlayhead);
-  }
-  function stopLab() {
-    if (!labOn) return;
-    labOn = false;
-    clearInterval(timer);
-    $$(".pad.now", labGrid).forEach((p) => p.classList.remove("now"));
-    lastDrawn = -1;
-    $("#lab").classList.remove("is-on");
-    $("#lab-play span").textContent = "Play beat";
-  }
-  $("#lab-play").addEventListener("click", () => (labOn ? stopLab() : startLab()));
-  $("#lab-bpm").addEventListener("input", (e) => { labBpm = +e.target.value; $("#lab-bpm-out").textContent = labBpm; });
-  $("#lab-clear").addEventListener("click", () => { grid.forEach((row) => row.fill(false)); syncPads(); });
-  $("#lab-random").addEventListener("click", () => {
-    const chance = [0.3, 0.15, 0.12, 0.55, 0.25];
-    grid.forEach((row, r) => row.forEach((_, s) => (row[s] = Math.random() < chance[r])));
-    [0, 8].forEach((s) => (grid[0][s] = true)); // kick on 1 and 3
-    grid[1][4] = grid[1][12] = true;            // clap on 2 and 4
-    syncPads();
-  });
+  const lab = () => window.BeatLab;
+  const labOnNow = () => !!(lab() && lab().isOn());
+  function stopLab() { if (lab()) lab().stop(); }
+  window.TK = {
+    getCtx,
+    pulse(v = 1) { labPulse = Math.max(labPulse, v); },
+    pauseMusic() { if (!audio.paused) audio.pause(); },
+  };
 
   /* ═══════════════════════════════════════════
      GO

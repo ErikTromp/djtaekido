@@ -89,11 +89,13 @@
     </section>
 
     <!-- ░░ MARQUEE ░░ -->
-    <div class="marquee" aria-hidden="true">
+    <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee">
       <div class="marquee__track">
         <span>FL STUDIO</span><i>✦</i><span>BEATS</span><i>✦</i><span>BASS DROPS</span><i>✦</i><span>MELODIES</span><i>✦</i><span>808s</span><i>✦</i><span>PIANO ROLL</span><i>✦</i><span>AGE 10</span><i>✦</i>
         <span>FL STUDIO</span><i>✦</i><span>BEATS</span><i>✦</i><span>BASS DROPS</span><i>✦</i><span>MELODIES</span><i>✦</i><span>808s</span><i>✦</i><span>PIANO ROLL</span><i>✦</i><span>AGE 10</span><i>✦</i>
       </div>
+    </div>
     </div>
 
     <!-- ░░ MUSIC ░░ -->
@@ -192,22 +194,11 @@
       <div class="section__head reveal">
         <p class="eyebrow">Beat Lab</p>
         <h2 class="section__title">Your turn. <em>Make a beat.</em></h2>
-        <p class="section__lead">This is how a lot of FL Studio beats start: a step sequencer. Tap the squares, then press play.</p>
+        <p class="section__lead">This is how a lot of FL Studio beats start: a step sequencer. Pick an instrument, tap the squares, press play. Every note is in the same key, so nothing sounds wrong.</p>
       </div>
 
-      <div class="lab reveal" id="lab">
-        <div class="lab__top">
-          <button class="btn btn--primary btn--small" id="lab-play" type="button">
-            <svg viewBox="0 0 24 24" class="i-play" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            <svg viewBox="0 0 24 24" class="i-pause" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-            <span>Play beat</span>
-          </button>
-          <label class="lab__bpm">BPM <input type="range" id="lab-bpm" min="70" max="170" value="124" /> <output id="lab-bpm-out">124</output></label>
-          <button class="btn btn--ghost btn--small" id="lab-random" type="button">Surprise me</button>
-          <button class="btn btn--ghost btn--small" id="lab-clear" type="button">Clear</button>
-        </div>
-        <div class="lab__grid" id="lab-grid"></div>
-      </div>
+      <!-- Built by beatlab.js -->
+      <div class="lab reveal" id="lab"></div>
     </section>
   </main>
 
@@ -244,5 +235,6 @@
 
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="beatlab.js"></script>
 </body>
 </html>
