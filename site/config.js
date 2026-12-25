@@ -12,6 +12,9 @@ window.TAEKIDO = {
   tracks: [
     { title: "Tropical EDM",              file: "assets/showcase/Tropical_EDM.mp3",            cover: "assets/covers/tropical-edm.svg" },
     { title: "Sky Full of Stars (Remix)", file: "assets/showcase/Sky_full_of_stars_remix.mp3", cover: "assets/covers/sky-full-of-stars.svg" },
+    { title: "90s House Beat",            file: "assets/showcase/90s_house_beat.mp3",          cover: "assets/covers/90s-house-beat.svg" },
+    { title: "EDM Chariots",              file: "assets/showcase/EDM_Chariots.mp3",            cover: "assets/covers/edm-chariots.svg" },
+    { title: "Nouveau Art",               file: "assets/showcase/Nouveau_art.mp3",             cover: "assets/covers/nouveau-art.svg" },
     { title: "Xmas Upbeat (WIP)",         file: "assets/showcase/Xmas_upbeat_WIP.mp3",         cover: "assets/covers/xmas-upbeat.svg", genre: "Work in progress" },
   ],
 
